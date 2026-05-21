@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="vi" class="h-full scroll-smooth">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Korean BBQ - Sườn Nướng Hàn Quốc</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&amp;family=Noto+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
+  <script src="./interactions.js" defer></script>
+  <style>
+    html, body { 
+      height: 100%; 
+      margin: 0;
+      background-image: linear-gradient(to bottom, rgba(12, 10, 9, 0.8), rgba(12, 10, 9, 0.95)), url("background.png"); 
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .font-display { font-family: 'Playfair Display', serif; }
+    .font-body { font-family: 'Noto Sans', sans-serif; }
+    .fire-glow { text-shadow: 0 0 40px rgba(234,88,12,0.4); }
+    .card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+    .card-hover:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+    @keyframes fadeUp { from { opacity:0; transform:translateY(30px); } to { opacity:1; transform:translateY(0); } }
+    .animate-fade-up { animation: fadeUp 0.8s ease forwards; }
+    .delay-1 { animation-delay: 0.2s; opacity:0; }
+    .delay-2 { animation-delay: 0.4s; opacity:0; }
+    .delay-3 { animation-delay: 0.6s; opacity:0; }
+    .smoke-bg { background: radial-gradient(ellipse at top, rgba(234,88,12,0.08) 0%, transparent 60%); }
+    .bbq-pattern { background-image: url("data:image/svg+xml,%3Csvg width='100' height='100' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='flame' x1='0%25' y1='0%25' x2='0%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23ff4500;stop-opacity:0.1'/%3E%3Cstop offset='100%25' style='stop-color:%23ea580c;stop-opacity:0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' fill='url(%23flame)'/%3E%3Cpath d='M20,80 Q25,60 20,40 Q18,50 15,40 Q13,60 20,80' fill='%23ea580c' opacity='0.08'/%3E%3Cpath d='M50,75 Q55,55 50,35 Q48,50 45,35 Q43,55 50,75' fill='%23ea580c' opacity='0.06'/%3E%3Cpath d='M80,80 Q85,60 80,40 Q78,50 75,40 Q73,60 80,80' fill='%23ea580c' opacity='0.08'/%3E%3C/svg%3E"); background-size: 200px 200px; }
+    .meat-pattern { background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3CradialGradient id='meat'%3E%3Cstop offset='0%25' style='stop-color:%23d97706;stop-opacity:0.08'/%3E%3Cstop offset='100%25' style='stop-color:%23ea580c;stop-opacity:0.04'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='120' height='120' fill='url(%23meat)'/%3E%3Cellipse cx='30' cy='30' rx='15' ry='20' fill='%23ea580c' opacity='0.07' transform='rotate(-20 30 30)'/%3E%3Cellipse cx='90' cy='60' rx='18' ry='22' fill='%23ea580c' opacity='0.06' transform='rotate(30 90 60)'/%3E%3Cellipse cx='60' cy='90' rx='16' ry='19' fill='%23ea580c' opacity='0.07' transform='rotate(-10 60 90)'/%3E%3C/svg%3E"); background-size: 180px 180px; }
+    .charcoal-pattern { background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' xmlns='http://www.w3.org/2000/svg'%3E%3Cdefs%3E%3ClinearGradient id='coal' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%23000;stop-opacity:0.03'/%3E%3Cstop offset='100%25' style='stop-color:%23ea580c;stop-opacity:0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='80' height='80' fill='url(%23coal)'/%3E%3Ccircle cx='15' cy='15' r='4' fill='%23ea580c' opacity='0.08'/%3E%3Ccircle cx='60' cy='25' r='5' fill='%23ea580c' opacity='0.06'/%3E%3Ccircle cx='70' cy='65' r='4' fill='%23ea580c' opacity='0.07'/%3E%3Ccircle cx='25' cy='70' r='5' fill='%23ea580c' opacity='0.06'/%3E%3C/svg%3E"); background-size: 160px 160px; }
+    body { box-sizing: border-box;}
+  </style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body overflow-x-hidden">
+  <div id="app" class="w-full h-full bg-stone-950/80 text-stone-100 min-h-screen">
+   <!-- Navigation -->
+   <nav id="navbar" class="fixed top-0 w-full z-45 bg-stone-950/90 backdrop-blur-md border-b border-orange-900/30 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+       <span class="text-3xl">🔥</span> 
+       <span id="nav-name" class="font-display text-xl font-bold text-orange-400">갈비집</span>
+     </div>
+     <div class="hidden md:flex gap-8 text-sm font-semibold tracking-wide">
+       <a href="#home" class="text-orange-300 hover:text-orange-400 transition">Trang chủ</a> 
+       <a href="#menu" class="text-stone-400 hover:text-orange-400 transition">Thực đơn</a> 
+       <a href="#about" class="text-stone-400 hover:text-orange-400 transition">Về chúng tôi</a> 
+       <a href="#contact" class="text-stone-400 hover:text-orange-400 transition">Liên hệ</a>
+     </div>
+     <button id="mobile-btn" class="md:hidden text-orange-400 focus:outline-none" aria-label="Mở menu">
+       <i data-lucide="menu"></i>
+     </button>
+    </div>
+   </nav>
+
+   <!-- Mobile Menu Overlay -->
+   <div id="mobile-menu" class="fixed inset-0 z-50 bg-stone-950/95 flex flex-col justify-center items-center gap-8 text-2xl font-bold tracking-wide transition-all duration-300 transform translate-x-full md:hidden">
+     <button id="close-mobile-btn" class="absolute top-6 right-6 text-orange-400 hover:text-orange-500 transition" aria-label="Đóng menu">
+       <i data-lucide="x" class="w-8 h-8"></i>
+     </button>
+     <a href="#home" class="text-orange-300 hover:text-orange-400 transition">Trang chủ</a> 
+     <a href="#menu" class="text-stone-400 hover:text-orange-400 transition">Thực đơn</a> 
+     <a href="#about" class="text-stone-400 hover:text-orange-400 transition">Về chúng tôi</a> 
+     <a href="#contact" class="text-stone-400 hover:text-orange-400 transition">Liên hệ</a>
+     <a href="#contact" class="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full transition shadow-lg mt-4">Đặt Bàn Ngay</a>
+   </div>
+
+   <!-- Hero -->
+   <section id="home" class="relative w-full smoke-bg bbq-pattern" style="min-height:600px; padding-top:140px; padding-bottom:80px;">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
+     <div class="animate-fade-up">
+       <span class="text-7xl md:text-9xl block mb-6">🥩</span>
+     </div>
+     <h1 id="hero-title" class="font-display text-5xl md:text-7xl font-black text-orange-400 fire-glow animate-fade-up delay-1">갈비집 - Galbi House</h1>
+     <p id="hero-sub" class="mt-6 text-xl md:text-2xl text-stone-300 max-w-2xl animate-fade-up delay-2">Hương vị sườn nướng Hàn Quốc chính thống — Ướp gia vị bí truyền, nướng trên than hồng</p>
+     <div class="mt-10 flex gap-4 animate-fade-up delay-3">
+       <a href="#menu" class="px-8 py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-full transition shadow-lg shadow-orange-900/40">Xem Thực Đơn</a> 
+       <a href="#contact" class="px-8 py-3 border-2 border-orange-600 text-orange-400 hover:bg-orange-600 hover:text-white font-bold rounded-full transition">Đặt Bàn</a>
+     </div>
+    </div>
+   </section>
+
+   <!-- Features -->
+   <section class="w-full py-20 bg-stone-900/50 meat-pattern">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-3 gap-8">
+     <div class="card-hover bg-stone-800/60 border border-stone-700 rounded-2xl p-8 text-center">
+      <span class="text-5xl block mb-4">🇰🇷</span>
+      <h3 class="font-display text-xl font-bold text-orange-300 mb-3">Công Thức Gốc</h3>
+      <p class="text-stone-400 text-sm leading-relaxed">Gia vị ướp truyền thống từ Seoul, hơn 30 năm kinh nghiệm ẩm thực Hàn Quốc.</p>
+     </div>
+     <div class="card-hover bg-stone-800/60 border border-stone-700 rounded-2xl p-8 text-center">
+      <span class="text-5xl block mb-4">🔥</span>
+      <h3 class="font-display text-xl font-bold text-orange-300 mb-3">Nướng Than Hoa</h3>
+      <p class="text-stone-400 text-sm leading-relaxed">Sườn nướng trực tiếp trên bếp than hoa, giữ trọn hương vị thơm ngon tự nhiên.</p>
+     </div>
+     <div class="card-hover bg-stone-800/60 border border-stone-700 rounded-2xl p-8 text-center">
+      <span class="text-5xl block mb-4">🥬</span>
+      <h3 class="font-display text-xl font-bold text-orange-300 mb-3">Banchan Tươi</h3>
+      <p class="text-stone-400 text-sm leading-relaxed">Hơn 10 loại banchan (món phụ) thay đổi theo mùa, luôn tươi mới mỗi ngày.</p>
+     </div>
+    </div>
+   </section>
+
+   <!-- Menu Highlights -->
+   <section id="menu" class="w-full py-20 charcoal-pattern border-t border-stone-900">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <h2 class="font-display text-4xl md:text-5xl font-bold text-orange-400 fire-glow">Thực Đơn Đặc Sắc</h2>
+        <div class="w-24 h-1 bg-orange-600 mx-auto mt-4 rounded-full"></div>
+      </div>
+      
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Card 1 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="galbi.png" alt="Sườn Bò Nướng (Galbi)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Sườn Bò Nướng (Galbi)</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Sườn bò ướp sốt ganjang truyền thống thơm ngọt, đậm vị.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">289.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="samgyeopsal.png" alt="Samgyeopsal" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Samgyeopsal</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Ba chỉ heo nướng giòn rụm bên ngoài, mềm ngậy bên trong, cuốn lá mè.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">199.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="kimchi_jjigae.png" alt="Kimchi Jjigae" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Kimchi Jjigae</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Canh canh kimchi cay nồng đậm đà với thịt ba chỉ và đậu hũ non.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">89.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="naengmyeon.png" alt="Naengmyeon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Naengmyeon</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Mì lạnh Hàn Quốc thanh mát, sợi mì dai ngon hòa quyện nước dùng mát lạnh.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">109.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="dak_galbi.png" alt="Dak Galbi" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Dak Galbi</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Gà cay xào bắp cải và bánh gạo tokbokki thơm phức đẫm sốt cay ngọt.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">159.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1541832676-9b763b0239ab?w=600&auto=format&fit=crop" alt="Bibimbap" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Bibimbap</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Cơm trộn thố đá nóng sốt Gochujang cùng rau củ, thịt bò và trứng lòng đào.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">129.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1623341214825-9f4f963727da?w=600&auto=format&fit=crop" alt="Tteokbokki Hải Sản" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Tteokbokki Hải Sản</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Bánh gạo cay dẻo dai xào cùng mực, tôm tươi và chả cá Hàn Quốc hấp dẫn.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">119.000₫</p>
+          </div>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="bg-stone-800 rounded-xl overflow-hidden card-hover border border-stone-700 flex flex-col h-full group">
+          <div class="h-48 overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1498654896293-37aacf113fd9?w=600&auto=format&fit=crop" alt="Haemul Pajeon" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+            <div class="absolute inset-0 bg-gradient-to-t from-stone-900/60 to-transparent"></div>
+          </div>
+          <div class="p-5 flex flex-col flex-1">
+            <h4 class="font-display font-bold text-orange-200 text-lg">Haemul Pajeon</h4>
+            <p class="text-stone-500 text-sm mt-2 flex-1">
+              Bánh xèo Hàn Quốc chiên giòn rụm ngập tràn tôm tươi, mực và hành lá thơm ngọt.
+            </p>
+            <p class="text-orange-500 font-bold mt-4 text-lg">139.000₫</p>
+          </div>
+        </div>
+      </div>
+    </div>
+   </section>
+
+   <!-- About -->
+   <section id="about" class="w-full py-20 bg-stone-900/50 bbq-pattern border-t border-stone-900">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-orange-400 mb-6 fire-glow">Về Chúng Tôi</h2>
+     <div class="w-24 h-1 bg-orange-600 mx-auto mb-8 rounded-full"></div>
+     <p id="about-text" class="text-stone-300 text-lg leading-relaxed max-w-3xl mx-auto">
+       갈비집 (Galbi House) được thành lập với sứ mệnh mang hương vị BBQ Hàn Quốc chính thống đến Việt Nam. Chúng tôi sử dụng nguyên liệu nhập khẩu trực tiếp từ Hàn Quốc, kết hợp công thức ướp gia vị bí truyền qua 3 thế hệ, để mỗi miếng sườn nướng đều đậm đà, mềm mọng và thơm lừng.
+     </p>
+     <div class="mt-12 grid grid-cols-3 gap-8">
+      <div>
+       <p class="text-4xl font-display font-bold text-orange-400">30+</p>
+       <p class="text-stone-500 text-sm mt-1">Năm kinh nghiệm</p>
+      </div>
+      <div>
+       <p class="text-4xl font-display font-bold text-orange-400">5⭐</p>
+       <p class="text-stone-500 text-sm mt-1">Đánh giá trung bình</p>
+      </div>
+      <div>
+       <p class="text-4xl font-display font-bold text-orange-400">50K+</p>
+       <p class="text-stone-500 text-sm mt-1">Khách hàng hài lòng</p>
+      </div>
+     </div>
+    </div>
+   </section>
+
+   <!-- Contact -->
+   <section id="contact" class="w-full py-20 meat-pattern border-t border-stone-900">
+    <div class="max-w-4xl mx-auto px-6">
+     <h2 class="font-display text-4xl md:text-5xl font-bold text-center text-orange-400 mb-6 fire-glow">Liên Hệ &amp; Đặt Bàn</h2>
+     <div class="w-24 h-1 bg-orange-600 mx-auto mb-12 rounded-full"></div>
+     <div class="grid md:grid-cols-2 gap-10">
+      <div class="space-y-6">
+       <div class="flex items-start gap-4">
+        <i data-lucide="map-pin" class="text-orange-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+        <div>
+         <p class="font-semibold text-orange-200">Địa chỉ</p>
+         <p id="address" class="text-stone-400">123 Nguyễn Huệ, Quận 1, TP.HCM</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <i data-lucide="phone" class="text-orange-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+        <div>
+         <p class="font-semibold text-orange-200">Điện thoại</p>
+         <p id="phone" class="text-stone-400">0909 123 456</p>
+        </div>
+       </div>
+       <div class="flex items-start gap-4">
+        <i data-lucide="clock" class="text-orange-500 mt-1 w-5 h-5 flex-shrink-0"></i>
+        <div>
+         <p class="font-semibold text-orange-200">Giờ mở cửa</p>
+         <p class="text-stone-400">11:00 - 22:00 (Thứ 2 - Chủ nhật)</p>
+        </div>
+       </div>
+      </div>
+      <form id="booking-form" class="space-y-4">
+        <label for="name-input" class="sr-only">Họ tên</label> 
+        <input id="name-input" type="text" placeholder="Họ tên" required class="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-stone-200 focus:outline-none focus:border-orange-500 transition"> 
+        
+        <label for="phone-input" class="sr-only">Số điện thoại</label> 
+        <input id="phone-input" type="tel" placeholder="Số điện thoại" required class="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-stone-200 focus:outline-none focus:border-orange-500 transition"> 
+        
+        <label for="guests-input" class="sr-only">Số khách</label> 
+        <input id="guests-input" type="number" placeholder="Số khách" min="1" required class="w-full px-4 py-3 bg-stone-800 border border-stone-700 rounded-lg text-stone-200 focus:outline-none focus:border-orange-500 transition"> 
+        
+        <button type="submit" class="w-full py-3 bg-orange-600 hover:bg-orange-700 text-white font-bold rounded-lg transition shadow-lg shadow-orange-950/50">Đặt Bàn Ngay</button>
+        <p id="form-msg" class="text-sm text-center hidden"></p>
+      </form>
+     </div>
+    </div>
+   </section>
+
+   <!-- Footer -->
+   <footer class="w-full py-8 bg-stone-900 border-t border-stone-800 text-center">
+    <p class="text-stone-500 text-sm">© 2024 갈bi집 Galbi House. All rights reserved.</p>
+   </footer>
+  </div>
+
+  <script>
+    const defaultConfig = {
+      restaurant_name: '갈비집 - Galbi House',
+      hero_subtitle: 'Hương vị sườn nướng Hàn Quốc chính thống — Ướp gia vị bí truyền, nướng trên than hồng',
+      about_text: '갈비집 (Galbi House) được thành lập với sứ mệnh mang hương vị BBQ Hàn Quốc chính thống đến Việt Nam. Chúng tôi sử dụng nguyên liệu nhập khẩu trực tiếp từ Hàn Quốc, kết hợp công thức ướp gia vị bí truyền qua 3 thế hệ, để mỗi miếng sườn nướng đều đậm đà, mềm mọng và thơm lừng.',
+      address_text: '123 Nguyễn Huệ, Quận 1, TP.HCM',
+      phone_text: '0909 123 456',
+      background_color: '#0c0a09',
+      surface_color: '#1c1917',
+      text_color: '#e7e5e4',
+      primary_action_color: '#ea580c',
+      secondary_action_color: '#fb923c',
+      font_family: 'Noto Sans',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const c = { ...defaultConfig, ...config };
+      document.getElementById('nav-name').textContent = c.restaurant_name.split(' - ')[0] || c.restaurant_name;
+      document.getElementById('hero-title').textContent = c.restaurant_name;
+      document.getElementById('hero-sub').textContent = c.hero_subtitle;
+      document.getElementById('about-text').textContent = c.about_text;
+      document.getElementById('address').textContent = c.address_text;
+      document.getElementById('phone').textContent = c.phone_text;
+
+      // Colors & Styling updates
+      const app = document.getElementById('app');
+      app.style.color = c.text_color;
+
+      // Update background with config color overlay + background image if available
+      app.style.backgroundColor = c.background_color + 'e6'; // add alpha transparency
+
+      // Recolor headers and specific accent texts
+      document.querySelectorAll('.text-orange-400, .text-orange-300, .text-orange-200, .text-orange-500').forEach(el => {
+        el.style.color = c.secondary_action_color;
+      });
+
+      // Recolor primary buttons background
+      document.querySelectorAll('a.bg-orange-600, button[type="submit"]').forEach(el => {
+        el.style.backgroundColor = c.primary_action_color;
+      });
+
+      // Recolor secondary button borders and text
+      document.querySelectorAll('.border-orange-600').forEach(el => {
+        el.style.borderColor = c.primary_action_color;
+        el.style.color = c.secondary_action_color;
+      });
+
+      // Recolor card surfaces and other backgrounds
+      document.querySelectorAll('.card-hover, nav, footer, #mobile-menu, #name-input, #phone-input, #guests-input').forEach(el => {
+        el.style.backgroundColor = c.surface_color;
+      });
+
+      // Recolor decorative bars
+      document.querySelectorAll('.bg-orange-600.h-1').forEach(el => {
+        el.style.backgroundColor = c.primary_action_color;
+      });
+
+      // Font stack
+      const fontStack = `${c.font_family}, 'Noto Sans', sans-serif`;
+      app.style.fontFamily = fontStack;
+      const baseSize = c.font_size;
+      document.getElementById('hero-sub').style.fontSize = `${baseSize * 1.3}px`;
+      document.getElementById('about-text').style.fontSize = `${baseSize * 1.1}px`;
+    }
+
+    window.elementSdk.init({
+      defaultConfig,
+      onConfigChange,
+      mapToCapabilities: (config) => ({
+        recolorables: [
+          { get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+          { get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+          { get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+          { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+          { get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } }
+        ],
+        borderables: [],
+        fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+        fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+      }),
+      mapToEditPanelValues: (config) => new Map([
+        ['restaurant_name', config.restaurant_name || defaultConfig.restaurant_name],
+        ['hero_subtitle', config.hero_subtitle || defaultConfig.hero_subtitle],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['address_text', config.address_text || defaultConfig.address_text],
+        ['phone_text', config.phone_text || defaultConfig.phone_text]
+      ])
+    });
+
+    // Booking form submit interaction
+    document.getElementById('booking-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('form-msg');
+      msg.textContent = '✅ Đặt bàn thành công! Chúng tôi sẽ liên hệ xác nhận.';
+      msg.className = 'text-sm text-center text-green-400 mt-2 block';
+      msg.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => msg.classList.add('hidden'), 5000);
+    });
+
+    lucide.createIcons();
+  </script>
+ </body>
+</html>
